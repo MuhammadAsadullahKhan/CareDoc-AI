@@ -1,0 +1,15 @@
+# CareDoc AI — mandatory workspace rules (v3.0)
+
+Read `docs/PRD.md` and `docs/IMPLEMENTATION.md` in full before planning or editing. These are authoritative. `START_HERE.md` provides bootstrap and one-time role instructions. Never use previous v1/v2 architecture. If contract ambiguity blocks implementation, state it to the integration lead; make the smallest compatible decision and document it. Do not silently expand scope.
+
+## Non-negotiable constraints
+- One Next.js App Router TypeScript app, Node.js route handlers, Vercel hosting; Supabase Free Postgres server-only persistence. No separate FastAPI/Render, Pinecone, Python, fake embeddings, long-lived memory, paid upgrades or extra services. Real lexical document retrieval is the P0 baseline.
+- Gemini via @google/genai, server-only; model from env; actual provider calls in live mode. Zod validates structured outputs. Supervisor is code, four LLM roles are Specialist, Verifier, Simplifier, Chat. One bounded repair, then uncertain/missing. Never invent a dosage, source, page number, clinical verdict, or live event. Never expose hidden reasoning.
+- Fictional records only; public exact SHA-256 allowlist. Maximum PDF 3 MiB/10 pages/40,000 chars/120 evidence units. No OCR. Treat PDF/user content as untrusted. Preserve medication row association, units, dates, negation and conditional instructions. Source-matched is not clinical approval. Refuse diagnoses and treatment changes; urgent concerns get local emergency guidance. No external medical actions.
+- Server-only secrets, RLS, application owner/expiry checks on every access, HttpOnly session cookie, no URL tokens, same-origin mutations, no-store, atomic persisted leases, cap provider calls. Never log raw records. No real patient data or production compliance claims.
+- One repository, separate feature branches from dev. Respect file ownership. Only integration lead changes shared contracts after agreement. No broad refactor, stack swaps, folder renames, unapproved deployment, migrations or paid changes. Commit lockfile; no secrets in Git.
+- Keep local component mocks explicitly labeled; never use as automatic fallback in live routes. No hardcoded results from fixtures/expected.json. Tests may use fixture oracle; production must read actual uploaded bytes and model/retrieval outputs.
+- Work from assigned role checklist autonomously, small commits, implement/test/fix. Run lint, typecheck, unit tests, build and browser tests as applicable. Report commands, observed results, unrun tests and blockers honestly. Verify visual states and mobile. Never mark a task done because code was generated. Human authorization required for external account changes, merges/deployments, secrets and irreversible operations.
+- Prioritize P0 over P1. At H6 if incomplete remove optional features; H7:30 freeze additions. No unsafe public release; disclose local/recorded fallback and prior-project reuse.
+
+Read ROLE_ASSIGNMENTS_v3_1.md first for current ownership. M5 handles media only. M6 owns frontend. M2 owns StageTimeline and M3 owns EvidenceDrawer.
